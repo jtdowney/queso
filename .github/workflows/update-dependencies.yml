@@ -50,6 +50,8 @@ jobs:
             echo "### Changes"
             cat "$DETAILS"
           } > "$SUMMARY"
+      - name: Repack launcher source
+        run: cargo xtask pack-launcher
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v7
         with:
